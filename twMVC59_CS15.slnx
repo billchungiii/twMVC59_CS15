@@ -1,0 +1,20 @@
+<Solution>
+  <Project Path="Closed001/Closed001.csproj" />
+  <Project Path="Closed001Library/Closed001Library.csproj" />
+  <Project Path="Indexer001/Indexer001.csproj" Id="75c891e2-0751-4fad-b9b3-ef69ceed72c8" />
+  <Project Path="Labeled001/Labeled001.csproj" />
+  <Project Path="Labeled002/Labeled002.csproj" Id="ba463e79-bf5e-4a6f-92d4-35bc84db2d04" />
+  <Project Path="Static001/Static001.csproj" Id="5594a354-3caf-4d34-8b0e-0109b6648890" />
+  <Project Path="UnionType001/UnionType001.csproj" />
+  <Project Path="UnionType002/UnionType002.csproj" />
+  <Project Path="UnionType003/UnionType003.csproj" />
+  <Project Path="UnionType004/UnionType004.csproj" />
+  <Project Path="UnionType005/UnionType005.csproj" />
+  <Project Path="UnionType006/UnionType006.csproj" />
+  <Project Path="Unsafe001/Unsafe001.csproj" Id="1f6ff4c3-7021-40a1-9d3c-a573fe519ec5" />
+  <Project Path="Unsafe002/Unsafe002.csproj" Id="9cf7b3d2-7e1b-48b4-a9dd-58e31583b388" />
+  <Project Path="Unsafe003/Unsafe003.csproj" Id="e5b8f58b-dc48-41f0-9ce3-1fdd3a9838d9" />
+  <Project Path="Unsafe004/Unsafe004.csproj" Id="ce386b80-fb13-4942-afbf-2852257c2714" />
+  <Project Path="With001/With001.csproj" Id="a4010ba2-41ae-4067-8a2d-f7d52f5c2aac" />
+  <Project Path="With002/With002.csproj" Id="53a348b4-abdd-44b5-9470-3b9626e52396" />
+</Solution>
