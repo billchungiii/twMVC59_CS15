@@ -18,7 +18,7 @@
             int* pointer = &rawValue; // 宣告與取址可不在 unsafe 區塊內 
             unsafe
             {
-                return *pointer; // 實際解參考需要 unsafe 內容 } 
+                return *pointer; // 實際解參考需要 unsafe 內容 
             }
         }
     }
