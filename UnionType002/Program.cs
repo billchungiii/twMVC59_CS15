@@ -34,7 +34,7 @@
     public record struct Bird(string Name);
 
     /// <summary>
-    /// 最簡單的 Union Type 實作方式，結果是個 struct    /// 
+    /// 最簡單的 Union Type 實作方式，這是個 struct 
     /// </summary>
     public union Pet(Cat, Dog, Bird);
 }
