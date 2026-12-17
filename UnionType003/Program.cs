@@ -34,6 +34,10 @@ namespace UnionType003
         public Pet(Bird bird) => Value = bird;
         public object? Value { get; }
 
+
+        /// <summary>
+        /// 自訂的情形下就可以建立任何符合語言規格的成員
+        /// </summary>
         public string Name => this switch
         {
             Cat cat => cat.Name,
