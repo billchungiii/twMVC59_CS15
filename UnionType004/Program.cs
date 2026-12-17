@@ -11,7 +11,9 @@ namespace UnionType004
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            UniverseCommunication serial = new SerialPort("COM1");
+            UniverseCommunication tcp = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+            
         }
     }
 
@@ -28,6 +30,33 @@ namespace UnionType004
             Socket socket => socket.Connected && socket.RemoteEndPoint?.ToString() == target,
             null => throw new ArgumentException("Unknown communication type", nameof(Value))
         };
+
+        public void Connect(string target)
+        {
+            switch (Value)
+            {
+                case SerialPort serialPort:
+                    if (!serialPort.IsOpen)
+                    {
+                        serialPort.PortName = target;
+                        serialPort.Open();
+                    }
+                    break;
+                case Socket socket:
+                    if (!socket.Connected)
+                    {
+                        var parts = target.Split(':');
+                        if (parts.Length != 2 || !int.TryParse(parts[1], out int port))
+                        {
+                            throw new ArgumentException("Invalid target format for socket. Expected format: 'hostname:port'", nameof(target));
+                        }
+                        socket.Connect(parts[0], port);
+                    }
+                    break;
+                default:
+                    throw new ArgumentException("Unknown communication type", nameof(Value));
+            }
+        }
 
         public void Disconnect()
         {
