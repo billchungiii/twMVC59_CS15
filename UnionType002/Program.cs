@@ -18,7 +18,7 @@
         }
 
         /// <summary>
-        /// 註解某一個 case type 會發出 CS8509 警告
+        /// 註解某一個 case 會發出 CS8509 警告
         /// </summary>
         /// <param name="pet"></param>
         /// <returns></returns>

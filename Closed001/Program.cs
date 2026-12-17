@@ -19,6 +19,7 @@ namespace Closed001
 
     /// <summary>
     /// 編譯器已知所有直接子類別，因此不需要寫 `_ => throw ...` 預設分支
+    /// 註解某一個 case 會發出 CS8509 警告
     /// </summary>
     public static class PaymentProcessor
     {
