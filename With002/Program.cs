@@ -41,7 +41,7 @@ namespace With002
 
             public bool IgnoreCase { get; }
 
-            internal TagSet(bool ignoreCase, IEnumerable<string> items)
+            internal TagSet(IEnumerable<string> items, bool ignoreCase)
             {
                 IgnoreCase = ignoreCase;
                 var comparer = ignoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
