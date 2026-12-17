@@ -11,6 +11,24 @@
 
         }
 
+        /// <summary>
+        /// 展示呼叫的方式
+        /// </summary>
+        private static void Caller()
+        {
+            byte* stackBuffer = stackalloc byte[4];
+
+            // WriteSafe 內部已做好安全檢查，Caller 可以像呼叫一般方法一樣直接呼叫，完全不需 unsafe
+            WriteSafe(stackBuffer, 4, 0, 0xFF);
+
+            // 如果直接寫 WriteUnsafe(stackBuffer, 0xFF); 會跳出 CS9362 編譯錯誤！
+            // 因為 WriteUnsafe 標記了 unsafe 契約，Caller 必須明確包在 unsafe 區塊內才能呼叫：
+            unsafe
+            {
+                WriteUnsafe(stackBuffer, 0xFF);
+            }
+        }
+
         // <summary>
         /// 【危險方法】成員上的 unsafe 成為「呼叫者義務契約（requires-unsafe）」
         /// 因為內部沒有做邊界檢查，所以簽章必須加上 unsafe，強迫外部呼叫端自己負責記憶體安全。
@@ -40,20 +58,7 @@
             }
         }
 
-        private static void Caller()
-        {
-            byte* stackBuffer = stackalloc byte[4];
-
-            // WriteSafe 內部已做好安全檢查，Caller 可以像呼叫一般方法一樣直接呼叫，完全不需 unsafe
-            WriteSafe(stackBuffer, 4, 0, 0xFF);
-
-            // 如果直接寫 WriteUnsafe(stackBuffer, 0xFF); 會跳出 CS9362 編譯錯誤！
-            // 因為 WriteUnsafe 標記了 unsafe 契約，Caller 必須明確包在 unsafe 區塊內才能呼叫：
-            unsafe
-            {
-                WriteUnsafe(stackBuffer, 0xFF);
-            }
-        }
+       
     }
 
     /// <summary>
