@@ -46,6 +46,8 @@
         /// <summary>
         /// 【安全封裝方法】簽章不加 unsafe，代表對外保證安全。
         /// 內部已做好完整的 null 與邊界檢查，並將指標操作隔離在局部 unsafe 區塊內。
+        /// safe 在此可加可不加，以後是否改變不清楚
+        /// 比對 Unsafe004 強迫一定要加 safe，這裡先不加
         /// </summary>
         private static void WriteSafe(byte* buffer, int length, int index, byte value)
         {
