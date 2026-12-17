@@ -1,7 +1,7 @@
 ﻿namespace UnionType005
 {
     /// <summary>
-    /// 這個範例展示使用 Union Type 做多型別回傳 (用來和 UnionType006 比較) 
+    /// 這個範例展示使用 Union Type 做多型別回傳 (用來和 UnionType006 採用泛型比較) 
     /// 在這個範例需要建立兩個 union type，分別是 OrderResult 與 UserResult
     /// 這兩個 union type 有兩個共用 case type，分別是 NotFound 與 ValidationFailed
     /// </summary>
