@@ -10,7 +10,11 @@
             Pet pet = new Dog("Rex");
             Console.WriteLine($"My pet's name is: {GetPetName(pet)}");
             pet = default;
-            Console.WriteLine(pet.Value is null);
+            Console.WriteLine(pet is null);
+
+            //正如 Nullable<T>， 你會檢查變數是否為 null，而不是檢查其 Value 屬性 
+            int? number = default;
+            Console.WriteLine(number is null);
         }
 
         /// <summary>
