@@ -52,6 +52,7 @@
                 // 1. 自訂型別在舊版本需要 unsafe block 才能使用 sizeof
                 size = sizeof(Point);
                 Console.WriteLine($"Point 的大小: {size} bytes");
+                // 2. 過去我們需要 unsafe block 才能使用 fixed 釘選變數
                 fixed (int* ptr = numbers)
                 {
                     PrintFirstElement(ptr, numbers.Length);
